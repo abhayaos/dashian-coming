@@ -3,38 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashain Countdown</title>
-
-  <!-- Tailwind CSS -->
+  <title>Dashain Countdown 2026</title>
   <script src="https://cdn.tailwindcss.com"></script>
-</head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&amp;family=Poppins:wght@400;600&amp;display=swap');
 
-<body class="min-h-screen bg-gradient-to-br from-orange-500 via-amber-400 to-yellow-300 flex items-center justify-center">
+    :root {
+      --primary: #FF6B00;
+    }
 
-  <div class="bg-white rounded-3xl shadow-2xl p-10 text-center max-w-sm w-full">
-    <h1 class="text-3xl font-bold text-red-600 mb-3">
-      🎉 Dashain Countdown
-    </h1>
+    body {
+      font-family: 'Poppins', sans-serif;
+    }
 
-    <div id="days" class="text-8xl font-extrabold text-orange-600">
-      0
-    </div>
+    .title-font {
+      font-family: 'Playfair Display', serif;
+    }
 
-    <p class="text-gray-600 text-lg mt-2">
-      Days Remaining
-    </p>
-  </div>
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #fff, 0 0 15px #ffd700, 0 0 25px #ffaa00;
+      animation: sparkleAnim 1.5s infinite alternate;
+      pointer-events: none;
+      z-index: 10;
+    }
 
-  <script>
-    // Dashain (Ghatasthapana) - October 11, 2026
-    const targetDate = new Date("2026-10-11T00:00:00").getTime();
+    @keyframes sparkleAnim {
+      0% { opacity: 0.4; transform: scale(0.6) rotate(0deg); }
+      100% { opacity: 1; transform: scale(1.4) rotate(25deg); }
+    }
 
-    function updateCountdown() {
-      const now = new Date().getTime();
-      const diff = targetDate - now;
+    .timer-box {
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
 
-      if (diff <= 0) {
-        document.getElementById("days").textContent = "🎊";
+    .timer-box:hover {
+      transform: scale(1        document.getElementById("days").textContent = "🎊";
         document.querySelector("p").textContent = "Happy Dashain!";
         return;
       }
