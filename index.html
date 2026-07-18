@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashain 2026 Countdown</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    background:linear-gradient(135deg,#ff6b35,#ffd54f);
+}
+
+.card{
+    background:#fff;
+    padding:40px;
+    border-radius:20px;
+    text-align:center;
+    box-shadow:0 15px 40px rgba(0,0,0,.2);
+    width:90%;
+    max-width:500px;
+}
+
+h1{
+    color:#d32f2f;
+    margin-bottom:10px;
+    font-size:2rem;
+}
+
+.subtitle{
+    color:#666;
+    margin-bottom:30px;
+}
+
+.timer{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.box{
+    background:#f8f8f8;
+    padding:15px;
+    border-radius:12px;
+}
+
+.number{
+    font-size:2rem;
+    font-weight:bold;
+    color:#ff5722;
+}
+
+.label{
+    font-size:.9rem;
+    color:#666;
+    margin-top:5px;
+}
+
+.footer{
+    margin-top:25px;
+    color:#555;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+    <h1>🎉 Dashain Countdown 2026</h1>
+    <p class="subtitle">Countdown to Ghatasthapana</p>
+
+    <div class="timer">
+        <div class="box">
+            <div id="days" class="number">0</div>
+            <div class="label">Days</div>
+        </div>
+
+        <div class="box">
+            <div id="hours" class="number">0</div>
+            <div class="label">Hours</div>
+        </div>
+
+        <div class="box">
+            <div id="minutes" class="number">0</div>
+            <div class="label">Minutes</div>
+        </div>
+
+        <div class="box">
+            <div id="seconds" class="number">0</div>
+            <div class="label">Seconds</div>
+        </div>
+    </div>
+
+    <p class="footer">📅 Dashain Begins: <b>11 October 2026</b></p>
+</div>
+
+<script>
+// Dashain (Ghatasthapana) - 11 October 2026
+const targetDate = new Date("October 11, 2026 00:00:00").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = targetDate - now;
+
+    if (distance <= 0) {
+        document.querySelector(".card").innerHTML = `
+            <h1>🎊 Happy Dashain! 🎊</h1>
+            <p>Wishing you joy, happiness and prosperity.</p>
+        `;
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById("days").textContent = days;
+    document.getElementById("hours").textContent = hours;
+    document.getElementById("minutes").textContent = minutes;
+    document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+  </html>
